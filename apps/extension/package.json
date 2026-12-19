@@ -32,7 +32,7 @@
     "@types/react-dom": "~19.0.0",
     "postcss": "^8.4.31",
     "rimraf": "^6.0.0",
-    "typescript": "~5.1.0"
+    "typescript": "~7.1.2"
   },
   "manifest": {
     "key": "$CRX_KEY",

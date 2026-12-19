@@ -1,4 +1,4 @@
-import '@rememr/ui/globals.css'
+import '@rememr/ui/styles.css'
 
 import { Button } from '@rememr/ui'
 import { browser } from 'browser-namespace'

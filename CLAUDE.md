@@ -120,5 +120,5 @@ Follow the existing patterns established in `.cursorrules`:
 
 - Uses **pnpm** as package manager with workspace configuration
 - **Turbo** for build orchestration and caching
-- React 19 with TypeScript 5.1 across all packages
+- React 19 with TypeScript 7.1 across all packages
 - Shared UI components via `@rememr/ui` workspace package
