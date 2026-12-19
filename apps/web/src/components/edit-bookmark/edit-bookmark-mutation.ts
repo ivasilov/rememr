@@ -31,7 +31,7 @@ export const editBookmark = async (
     }))
 
   if (newTags.length > 0) {
-    await tags.insert(newTags).isPersisted.promise
+    await tags.insert(newTags).when('settled')
   }
 
   const selectedTagIds = values.tagIds.map((tag) => {
@@ -66,21 +66,23 @@ export const editBookmark = async (
   const relationTransactions: Promise<unknown>[] = []
   if (removedRelations.length > 0) {
     relationTransactions.push(
-      bookmarkTags.delete(
-        removedRelations.map((relation) =>
-          bookmarkTags.getKeyFromItem(relation)
+      bookmarkTags
+        .delete(
+          removedRelations.map((relation) =>
+            bookmarkTags.getKeyFromItem(relation)
+          )
         )
-      ).isPersisted.promise
+        .when('settled')
     )
   }
   if (addedRelations.length > 0) {
     relationTransactions.push(
-      bookmarkTags.insert(addedRelations).isPersisted.promise
+      bookmarkTags.insert(addedRelations).when('settled')
     )
   }
 
   await Promise.all([
-    bookmarkTransaction.isPersisted.promise,
+    bookmarkTransaction.when('settled'),
     ...relationTransactions,
   ])
 }

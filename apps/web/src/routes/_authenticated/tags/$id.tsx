@@ -16,22 +16,21 @@ function TagPage() {
   const {
     data: tag,
     isLoading,
-    isError,
-  } = useLiveQuery(
-    (query) =>
-      query
-        .from({ tag: tags })
-        .where(({ tag }) => eq(tag.id, id))
-        .select(({ tag }) => ({ ...tag }))
-        .findOne(),
-    [id]
+    isLoadingError,
+    isCrashed,
+  } = useLiveQuery((query) =>
+    query
+      .from({ tag: tags })
+      .where(({ tag }) => eq(tag.id, id))
+      .select(({ tag }) => ({ ...tag }))
+      .findOne()
   )
 
   if (isLoading) {
     return <Loading />
   }
 
-  if (isError || !tag) {
+  if (isLoadingError || isCrashed || !tag) {
     return <DetailError />
   }
 

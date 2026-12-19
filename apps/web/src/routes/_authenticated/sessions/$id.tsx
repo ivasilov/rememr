@@ -15,22 +15,21 @@ function SessionPage() {
   const {
     data: session,
     isLoading,
-    isError,
-  } = useLiveQuery(
-    (query) =>
-      query
-        .from({ session: sessions })
-        .where(({ session }) => eq(session.id, id))
-        .select(({ session }) => ({ ...session }))
-        .findOne(),
-    [id]
+    isLoadingError,
+    isCrashed,
+  } = useLiveQuery((query) =>
+    query
+      .from({ session: sessions })
+      .where(({ session }) => eq(session.id, id))
+      .select(({ session }) => ({ ...session }))
+      .findOne()
   )
 
   if (isLoading) {
     return <Loading />
   }
 
-  if (isError || !session) {
+  if (isLoadingError || isCrashed || !session) {
     return <DetailError />
   }
 

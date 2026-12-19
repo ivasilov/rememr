@@ -17,12 +17,14 @@ export const TagActions = ({ tag }: { tag: Tag }) => {
         )
 
         if (relations.length > 0) {
-          await bookmarkTags.delete(
-            relations.map((relation) => bookmarkTags.getKeyFromItem(relation))
-          ).isPersisted.promise
+          await bookmarkTags
+            .delete(
+              relations.map((relation) => bookmarkTags.getKeyFromItem(relation))
+            )
+            .when('settled')
         }
 
-        await tags.delete(tag.id).isPersisted.promise
+        await tags.delete(tag.id).when('settled')
         toast.success(`The tag ${tag.name} has been deleted.`)
         await navigate({ to: '/bookmarks' })
       } catch (error: unknown) {
