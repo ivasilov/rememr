@@ -45,6 +45,7 @@ export type Database = {
           url: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -72,6 +73,7 @@ export type Database = {
           bookmark_id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           bookmark_id: string
           session_id: string
@@ -102,6 +104,7 @@ export type Database = {
           bookmark_id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           bookmark_id: string
           tag_id: string
@@ -134,6 +137,7 @@ export type Database = {
           name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -156,6 +160,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -188,6 +193,63 @@ export type Database = {
   }
   storage: {
     Tables: {
+      bucket_lifecycle_states: {
+        Row: {
+          bucket_id: string
+          claim_id: string | null
+          claim_until: string | null
+          continuation: Json | null
+          failure_count: number
+          generation: string | null
+          last_completed_at: string | null
+          last_error: Json | null
+          last_result: Json | null
+          last_started_at: string | null
+          last_success_at: string | null
+          next_run_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket_id: string
+          claim_id?: string | null
+          claim_until?: string | null
+          continuation?: Json | null
+          failure_count?: number
+          generation?: string | null
+          last_completed_at?: string | null
+          last_error?: Json | null
+          last_result?: Json | null
+          last_started_at?: string | null
+          last_success_at?: string | null
+          next_run_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          bucket_id?: string
+          claim_id?: string | null
+          claim_until?: string | null
+          continuation?: Json | null
+          failure_count?: number
+          generation?: string | null
+          last_completed_at?: string | null
+          last_error?: Json | null
+          last_result?: Json | null
+          last_started_at?: string | null
+          last_success_at?: string | null
+          next_run_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'bucket_lifecycle_states_bucket_id_fkey'
+            columns: ['bucket_id']
+            isOneToOne: true
+            referencedRelation: 'buckets'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       buckets: {
         Row: {
           allowed_mime_types: string[] | null
@@ -205,6 +267,7 @@ export type Database = {
           updated_at: string | null
           versioning_status: string
         }
+        ComputedFields: never
         Insert: {
           allowed_mime_types?: string[] | null
           avif_autodetection?: boolean | null
@@ -249,6 +312,7 @@ export type Database = {
           type: Database['storage']['Enums']['buckettype']
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
@@ -276,6 +340,7 @@ export type Database = {
           type: Database['storage']['Enums']['buckettype']
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -296,16 +361,17 @@ export type Database = {
           catalog_id: string
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket_name: string
           catalog_id: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name: string
           updated_at?: string
         }
@@ -314,7 +380,7 @@ export type Database = {
           catalog_id?: string
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           name?: string
           updated_at?: string
         }
@@ -342,6 +408,7 @@ export type Database = {
           shard_key: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket_name: string
           catalog_id: string
@@ -385,6 +452,31 @@ export type Database = {
           },
         ]
       }
+      lifecycle_abandoned_artifacts: {
+        Row: {
+          attempted_at: string
+          bucket_id: string
+          key: string
+          name: string
+          version: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attempted_at?: string
+          bucket_id: string
+          key: string
+          name: string
+          version?: string | null
+        }
+        Update: {
+          attempted_at?: string
+          bucket_id?: string
+          key?: string
+          name?: string
+          version?: string | null
+        }
+        Relationships: []
+      }
       migrations: {
         Row: {
           executed_at: string | null
@@ -392,6 +484,7 @@ export type Database = {
           id: number
           name: string
         }
+        ComputedFields: never
         Insert: {
           executed_at?: string | null
           hash: string
@@ -424,6 +517,7 @@ export type Database = {
           user_metadata: Json | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           bucket_id?: string | null
@@ -436,7 +530,7 @@ export type Database = {
           name?: string | null
           owner?: string | null
           owner_id?: string | null
-          path_tokens?: string[] | null
+          path_tokens?: never
           updated_at?: string | null
           user_metadata?: Json | null
           version?: string | null
@@ -453,7 +547,7 @@ export type Database = {
           name?: string | null
           owner?: string | null
           owner_id?: string | null
-          path_tokens?: string[] | null
+          path_tokens?: never
           updated_at?: string | null
           user_metadata?: Json | null
           version?: string | null
@@ -481,6 +575,7 @@ export type Database = {
           user_metadata: Json | null
           version: string
         }
+        ComputedFields: never
         Insert: {
           bucket_id: string
           created_at?: string
@@ -528,6 +623,7 @@ export type Database = {
           upload_id: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           bucket_id: string
           created_at?: string
@@ -581,6 +677,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bucket_id: string
           created_at?: string
@@ -629,6 +726,14 @@ export type Database = {
       can_insert_object: {
         Args: { bucketid: string; metadata: Json; name: string; owner: string }
         Returns: undefined
+      }
+      delete_lifecycle_objects: {
+        Args: { object_ids: string[] }
+        Returns: {
+          id: string
+          is_delete_marker: boolean
+          metadata: Json
+        }[]
       }
       extension: { Args: { name: string }; Returns: string }
       filename: { Args: { name: string }; Returns: string }
@@ -687,7 +792,11 @@ export type Database = {
           version: string
         }[]
       }
-      operation: { Args: never; Returns: string }
+      operation: { Args: Record<PropertyKey, never>; Returns: string }
+      reconcile_lifecycle_state: {
+        Args: { policy_changed: boolean; target_bucket_id: string }
+        Returns: undefined
+      }
       search: {
         Args: {
           bucketname: string
