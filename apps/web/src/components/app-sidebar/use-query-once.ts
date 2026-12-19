@@ -1,10 +1,10 @@
-import { queryOnce } from '@supabase-labs/tanstack-db'
 import type {
   ExtractContext,
   InferResultType,
   InitialQueryBuilder,
   QueryBuilder,
 } from '@tanstack/db'
+import { experimental_queryOnce } from '@tanstack/supabase-db-collection'
 import type { DependencyList } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
@@ -28,29 +28,29 @@ export const useQueryOnce = <
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    let isCurrent = true
+    const controller = new AbortController()
     setIsLoading(true)
     setError(undefined)
 
-    queryOnce(queryRef.current, supabase)
+    experimental_queryOnce(queryRef.current, supabase)
       .then((result) => {
-        if (isCurrent) {
+        if (!controller.signal.aborted) {
           setData(result as Result)
         }
       })
       .catch((queryError: unknown) => {
-        if (isCurrent) {
+        if (!controller.signal.aborted) {
           setError(queryError)
         }
       })
       .finally(() => {
-        if (isCurrent) {
+        if (!controller.signal.aborted) {
           setIsLoading(false)
         }
       })
 
     return () => {
-      isCurrent = false
+      controller.abort()
     }
   }, [...deps])
 

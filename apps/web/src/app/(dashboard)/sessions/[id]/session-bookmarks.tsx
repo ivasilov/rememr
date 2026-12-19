@@ -1,8 +1,8 @@
-import { eq, useLiveInfiniteQuery } from '@tanstack/react-db'
+import { eq, materialize, useLiveInfiniteQuery } from '@tanstack/react-db'
 import { useSearch } from '@tanstack/react-router'
 import { useMemo } from 'react'
 import { Bookmarks } from '@/components/bookmarks'
-import { bookmarkSessions, bookmarks } from '@/lib/database'
+import { bookmarkSessions, bookmarks, bookmarkTags, tags } from '@/lib/database'
 
 const PAGE_SIZE = 20
 
@@ -20,7 +20,8 @@ export const SessionBookmarks = ({ sessionId }: SessionBookmarksProps) => {
     data,
     fetchNextPage,
     hasNextPage,
-    isError,
+    isLoadingError,
+    isCrashed,
     isFetchingNextPage,
     isLoading,
   } = useLiveInfiniteQuery(
@@ -35,9 +36,19 @@ export const SessionBookmarks = ({ sessionId }: SessionBookmarksProps) => {
         )
         .orderBy(({ bookmark }) => bookmark.created_at, 'desc')
         .orderBy(({ bookmark }) => bookmark.id, 'desc')
-        .select(({ bookmark }) => ({ ...bookmark })),
-    { pageSize: PAGE_SIZE },
-    [normalizedSearch, sessionId]
+        .select(({ bookmark }) => ({
+          ...bookmark,
+          tags: materialize(
+            query
+              .from({ relation: bookmarkTags })
+              .where(({ relation }) => eq(relation.bookmark_id, bookmark.id))
+              .innerJoin({ tag: tags }, ({ relation, tag }) =>
+                eq(relation.tag_id, tag.id)
+              )
+              .select(({ tag }) => ({ id: tag.id, name: tag.name }))
+          ),
+        })),
+    { pageSize: PAGE_SIZE }
   )
 
   const filteredBookmarks = useMemo(
@@ -55,7 +66,7 @@ export const SessionBookmarks = ({ sessionId }: SessionBookmarksProps) => {
       bookmarks={filteredBookmarks}
       fetchMore={fetchNextPage}
       hasMore={hasNextPage}
-      isError={isError}
+      isError={isLoadingError || isCrashed}
       isFetchingMore={isFetchingNextPage}
       isLoading={isLoading}
     />

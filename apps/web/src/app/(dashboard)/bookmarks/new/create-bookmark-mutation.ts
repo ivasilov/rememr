@@ -43,8 +43,8 @@ export const createBookmark = async (
   const tagTransaction = newTags.length > 0 ? tags.insert(newTags) : undefined
 
   await Promise.all([
-    bookmarkTransaction.isPersisted.promise,
-    ...(tagTransaction ? [tagTransaction.isPersisted.promise] : []),
+    bookmarkTransaction.when('settled'),
+    ...(tagTransaction ? [tagTransaction.when('settled')] : []),
   ])
 
   const tagIds = values.tagIds.map((tag) => {
@@ -61,12 +61,14 @@ export const createBookmark = async (
   })
 
   if (tagIds.length > 0) {
-    await bookmarkTags.insert(
-      tagIds.map((tagId) => ({
-        bookmark_id: bookmark.id,
-        tag_id: tagId,
-      }))
-    ).isPersisted.promise
+    await bookmarkTags
+      .insert(
+        tagIds.map((tagId) => ({
+          bookmark_id: bookmark.id,
+          tag_id: tagId,
+        }))
+      )
+      .when('settled')
   }
 
   return bookmark

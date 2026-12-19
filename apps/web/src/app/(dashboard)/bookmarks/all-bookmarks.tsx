@@ -16,7 +16,8 @@ export const AllBookmarks = () => {
     data,
     fetchNextPage,
     hasNextPage,
-    isError,
+    isLoadingError,
+    isCrashed,
     isFetchingNextPage,
     isLoading,
   } = useLiveInfiniteQuery(
@@ -39,8 +40,7 @@ export const AllBookmarks = () => {
               .select(({ tag }) => ({ id: tag.id, name: tag.name }))
           ),
         })),
-    { pageSize: PAGE_SIZE },
-    [normalizedSearch]
+    { pageSize: PAGE_SIZE }
   )
 
   const filteredBookmarks = useMemo(
@@ -58,7 +58,7 @@ export const AllBookmarks = () => {
       bookmarks={filteredBookmarks}
       fetchMore={fetchNextPage}
       hasMore={hasNextPage}
-      isError={isError}
+      isError={isLoadingError || isCrashed}
       isFetchingMore={isFetchingNextPage}
       isLoading={isLoading}
     />

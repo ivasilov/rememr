@@ -1,5 +1,5 @@
-import { supabaseCollectionOptions } from '@supabase-labs/tanstack-db'
 import { createCollection } from '@tanstack/db'
+import { supabaseCollectionOptions } from '@tanstack/supabase-db-collection'
 
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/client'
