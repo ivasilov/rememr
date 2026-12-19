@@ -50,6 +50,6 @@
     "rimraf": "^6.0.0",
     "tw-animate-css": "^1.2.9",
     "typescript": "~5.9.0",
-    "vite": "8.2.2"
+    "vite": "8.2.6"
   }
 }
