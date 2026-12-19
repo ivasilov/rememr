@@ -25,6 +25,7 @@ jobs:
 
       - name: Verify generated types are checked in
         run: |
+          pnpm exec supabase start
           pnpm --filter @rememr/web generate:types
           if ! git diff --ignore-space-at-eol --exit-code --quiet apps/web/src/lib/database.types.ts; then
             echo "Detected uncommitted changes after build. See status below:"
