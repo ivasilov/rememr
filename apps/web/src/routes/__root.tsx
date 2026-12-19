@@ -43,7 +43,11 @@ export const Route = createRootRouteWithContext<{
     <main className="flex min-h-svh items-center justify-center p-6">
       <div className="max-w-lg text-center">
         <h1 className="font-semibold text-2xl">Something went wrong</h1>
-        <p className="mt-2 text-muted-foreground text-sm">{error.message}</p>
+        <p className="mt-2 text-muted-foreground text-sm">
+          {error instanceof Error
+            ? error.message
+            : 'An unexpected error occurred'}
+        </p>
       </div>
     </main>
   ),
