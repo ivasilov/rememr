@@ -1,4 +1,4 @@
-import '@rememr/ui/globals.css'
+import '@rememr/ui/styles.css'
 
 import { sendToBackground } from '@plasmohq/messaging'
 import { Storage } from '@plasmohq/storage'
