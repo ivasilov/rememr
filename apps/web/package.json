@@ -9,7 +9,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
-    "generate:types": "supabase gen types typescript --local > src/lib/database.types.ts && biome format --write src/lib/database.types.ts",
+    "generate:types": "supabase gen types typescript > src/lib/database.types.ts && biome format --write src/lib/database.types.ts",
     "test:types": "tsc --noEmit",
     "clean": "rimraf node_modules .output .vite .next"
   },
