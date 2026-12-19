@@ -1,8 +1,12 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
-  "extends": ["ultracite"],
+  "$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
   "files": {
-    "includes": ["**", "!apps/web/src/routeTree.gen.ts"]
+    "includes": ["!apps/web/src/routeTree.gen.ts"]
   },
   "javascript": {
     "formatter": {
@@ -17,7 +21,8 @@
         "noMagicNumbers": "warn",
         "noNestedTernary": "warn",
         "useAtIndex": "warn",
-        "useBlockStatements": "off"
+        "useBlockStatements": "off",
+        "useConsistentTypeDefinitions": "warn"
       },
       "complexity": {
         "noForEach": "warn",
@@ -32,23 +37,20 @@
         "noArrayIndexKey": "warn",
         "noDocumentCookie": "warn",
         "noExplicitAny": "warn",
-        "useIterableCallbackReturn": "warn"
-      },
-      "nursery": {
-        "noShadow": "warn",
-        "useImageSize": "warn",
-        "useConsistentTypeDefinitions": "warn",
-        "useAnchorHref": "warn"
+        "useIterableCallbackReturn": "warn",
+        "noShadow": "warn"
       },
       "correctness": {
         "useExhaustiveDependencies": "warn",
-        "noUnusedVariables": "warn"
+        "noUnusedVariables": "warn",
+        "useImageSize": "warn"
       },
       "a11y": {
         "noNoninteractiveElementInteractions": "warn",
         "noSvgWithoutTitle": "warn",
         "noStaticElementInteractions": "warn",
-        "useKeyWithClickEvents": "warn"
+        "useKeyWithClickEvents": "warn",
+        "useValidAnchor": "warn"
       }
     }
   }
