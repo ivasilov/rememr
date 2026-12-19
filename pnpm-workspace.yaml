@@ -1,3 +1,24 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+
+overrides:
+  '@types/react': ~19.0.10
+  '@types/react-dom': ~19.0.4
+
+packageExtensions:
+  '@hookform/resolvers@3':
+    peerDependencies:
+      zod: ^3.22.3
+    peerDependenciesMeta:
+      zod:
+        optional: true
+
+allowBuilds:
+  '@swc/core': false
+  bufferutil: false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false
+  sharp: false
+  utf-8-validate: false
