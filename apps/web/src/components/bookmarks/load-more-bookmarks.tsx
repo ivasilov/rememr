@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
-import { LoadingBookmarkRow } from '../bookmark/loading-bookmark-row'
-import { LoadingBookmarks } from './loading'
+import { useEffect, useRef } from "react"
+import { LoadingBookmarkRow } from "../bookmark/loading-bookmark-row"
+import { LoadingBookmarks } from "./loading"
 
 export type LoadMoreBookmarksProps = {
   hasMore: boolean
@@ -17,30 +17,24 @@ export const LoadMoreBookmarks = ({
 
   useEffect(() => {
     const currentEl = loader.current
-    if (currentEl) {
-      const options = {
-        root: null,
-        rootMargin: '20px',
-        threshold: 1.0,
-      }
-      const handleObserver = (entities: IntersectionObserverEntry[]) => {
-        const target = entities[0]
-        if (target.isIntersecting && fetchMore) {
+    if (!currentEl || loading || !hasMore) {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
           fetchMore()
         }
-      }
+      },
+      { root: null, rootMargin: "20px", threshold: 0 }
+    )
+    observer.observe(currentEl)
 
-      const observer = new IntersectionObserver(handleObserver, options)
-      if (currentEl) {
-        observer.observe(currentEl)
-      }
-      return () => {
-        if (currentEl) {
-          observer.unobserve(currentEl)
-        }
-      }
+    return () => {
+      observer.disconnect()
     }
-  }, [fetchMore])
+  }, [fetchMore, hasMore, loading])
 
   if (loading) {
     return <LoadingBookmarks />
