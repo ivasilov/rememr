@@ -4,7 +4,8 @@
     "paths": {
       "~*": ["./src/*"]
     },
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
+    "types": ["node", "chrome"]
   },
   "include": [".plasmo/index.d.ts", "./**/*.ts", "./**/*.tsx"],
   "exclude": ["node_modules"]
